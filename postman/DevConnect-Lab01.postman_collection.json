@@ -1,0 +1,365 @@
+{
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:8080"
+                     }
+                 ],
+    "info":  {
+                 "name":  "DevConnect Lab 01 - Group A",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "item":  [
+                 {
+                     "name":  "01 Create developer (201)",
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\"name\":\"Asha Rao\",\"email\":\"asha@example.com\",\"phoneNumber\":\"+919876543210\",\"bio\":\"Backend dev\",\"yearsOfExperience\":3,\"githubUrl\":\"https://github.com/asha\",\"skillIds\":[1]}",
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/developers"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "02 Create duplicate developer (409)",
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\"name\":\"Asha Rao\",\"email\":\"asha@example.com\",\"phoneNumber\":\"+919876543210\",\"bio\":\"Backend dev\",\"yearsOfExperience\":3,\"githubUrl\":\"https://github.com/asha\",\"skillIds\":[1]}",
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/developers"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "03 Get developer by id (200)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/developers/1"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "04 Get unknown developer (404)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/developers/9999"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "05 List developers (200)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/developers"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "06 PUT developer (full update)",
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\"name\":\"Asha R\",\"email\":\"asha@example.com\",\"phoneNumber\":\"+919876543210\",\"bio\":\"Updated bio\",\"yearsOfExperience\":4,\"skillIds\":[1,2]}",
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "PUT",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/developers/1"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "07 PATCH developer (bio only; others unchanged)",
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\"bio\":\"Patched bio\"}",
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "PATCH",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/developers/1"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "08 Search developers matching skill",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/developers/search?skill=Java"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "09 Search developers non-matching skill (200 [])",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/developers/search?skill=Cobol"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "10 Create project (201)",
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\"projectTitle\":\"DevConnect\",\"description\":\"API project\",\"ownerId\":1,\"techStackIds\":[1,2]}",
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "11 Create duplicate project (409)",
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\"projectTitle\":\"DevConnect\",\"description\":\"API project\",\"ownerId\":1}",
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "12 Create project unknown owner (404)",
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\"projectTitle\":\"X\",\"description\":\"Y\",\"ownerId\":9999}",
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "POST",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "13 Get project by id (200)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects/1"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "14 Get unknown project (404)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects/9999"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "15 List projects (200)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "16 PUT project (full update)",
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\"projectTitle\":\"DevConnect v2\",\"description\":\"Replaced\",\"techStackIds\":[1]}",
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "PUT",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects/1"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "17 PATCH project (description only)",
+                     "request":  {
+                                     "body":  {
+                                                  "raw":  "{\"description\":\"Patched description\"}",
+                                                  "mode":  "raw"
+                                              },
+                                     "method":  "PATCH",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects/1"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "18 Search projects matching skill",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects/search?skill=Java"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "19 Search projects non-matching skill (200 [])",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects/search?skill=Cobol"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "20 Projects by developer (200)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects/developers/1"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "21 Projects by unknown developer (404)",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/projects/developers/9999"
+                                             },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 }
+             ]
+}

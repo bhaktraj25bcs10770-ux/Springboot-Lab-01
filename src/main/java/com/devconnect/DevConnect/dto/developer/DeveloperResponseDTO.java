@@ -14,7 +14,7 @@ public class DeveloperResponseDTO {
     private String bio;
     private Double yearsOfExperience;
     private String githubUrl;
-    private String linkedinUrl;
+    private String linkedInUrl;
     private List<String> skills;    // Flattened from Set<Skill> — client gets names only
     private int activeProjectCount; // Computed field — not a column in the developer table
     private LocalDateTime createdAt;
@@ -30,7 +30,7 @@ public class DeveloperResponseDTO {
         response.bio = developer.getBio();
         response.yearsOfExperience = developer.getYearsOfExperience();
         response.githubUrl = developer.getGitHubURL();
-        response.linkedinUrl = developer.getLinkedInURL();
+        response.linkedInUrl = developer.getLinkedInURL();
 
         // Map the Set<Skill> to a List<String> of skill names
         // The null check guards against lazy-loading scenarios where skills
@@ -101,12 +101,12 @@ public class DeveloperResponseDTO {
         this.githubUrl = githubUrl;
     }
 
-    public String getLinkedinUrl() {
-        return linkedinUrl;
+    public String getLinkedInUrl() {
+        return linkedInUrl;
     }
 
-    public void setLinkedinUrl(String linkedinUrl) {
-        this.linkedinUrl = linkedinUrl;
+    public void setLinkedInUrl(String linkedInUrl) {
+        this.linkedInUrl = linkedInUrl;
     }
 
     public List<String> getSkills() {
