@@ -98,7 +98,7 @@ public class ProjectServiceImpl implements ProjectService {
         project.setGithubUrl(request.getGithubUrl());
         project.setTechStack(resolveSkills(request.getTechStackIds()));
 
-        return ProjectResponseDTO.from(projectRepository.save(project));
+        return ProjectResponseDTO.from(projectRepository.saveAndFlush(project));
     }
 
     @Override
@@ -116,7 +116,7 @@ public class ProjectServiceImpl implements ProjectService {
             project.setTechStack(resolveSkills(request.getTechStackIds()));
         }
 
-        return ProjectResponseDTO.from(projectRepository.save(project));
+        return ProjectResponseDTO.from(projectRepository.saveAndFlush(project));
     }
 
     private Project findProject(Long id) {

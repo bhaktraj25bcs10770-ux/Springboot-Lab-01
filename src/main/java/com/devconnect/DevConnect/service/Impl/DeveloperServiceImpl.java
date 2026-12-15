@@ -83,7 +83,8 @@ public class DeveloperServiceImpl implements DeveloperService {
         developer.setYearsOfExperience(request.getYearsOfExperience());
         developer.setSkills(resolveSkills(request.getSkillIds()));
 
-        return DeveloperResponseDTO.from(developerRepository.save(developer));
+        // saveAndFlush so @PreUpdate (updatedAt) has run before the entity is mapped to the response
+        return DeveloperResponseDTO.from(developerRepository.saveAndFlush(developer));
     }
 
     @Override
@@ -103,7 +104,8 @@ public class DeveloperServiceImpl implements DeveloperService {
         }
         if (request.getSkillIds() != null) developer.setSkills(resolveSkills(request.getSkillIds()));
 
-        return DeveloperResponseDTO.from(developerRepository.save(developer));
+        // saveAndFlush so @PreUpdate (updatedAt) has run before the entity is mapped to the response
+        return DeveloperResponseDTO.from(developerRepository.saveAndFlush(developer));
     }
 
     private Developer findDeveloper(Long developerId) {
