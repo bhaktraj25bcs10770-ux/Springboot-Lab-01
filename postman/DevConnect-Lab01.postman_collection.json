@@ -1,365 +1,1050 @@
 {
-    "variable":  [
-                     {
-                         "key":  "baseUrl",
-                         "value":  "http://localhost:8080"
-                     }
-                 ],
-    "info":  {
-                 "name":  "DevConnect Lab 01 - Group A",
-                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-             },
-    "item":  [
-                 {
-                     "name":  "01 Create developer (201)",
-                     "request":  {
-                                     "body":  {
-                                                  "raw":  "{\"name\":\"Asha Rao\",\"email\":\"asha@example.com\",\"phoneNumber\":\"+919876543210\",\"bio\":\"Backend dev\",\"yearsOfExperience\":3,\"githubUrl\":\"https://github.com/asha\",\"skillIds\":[1]}",
-                                                  "mode":  "raw"
-                                              },
-                                     "method":  "POST",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/developers"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "02 Create duplicate developer (409)",
-                     "request":  {
-                                     "body":  {
-                                                  "raw":  "{\"name\":\"Asha Rao\",\"email\":\"asha@example.com\",\"phoneNumber\":\"+919876543210\",\"bio\":\"Backend dev\",\"yearsOfExperience\":3,\"githubUrl\":\"https://github.com/asha\",\"skillIds\":[1]}",
-                                                  "mode":  "raw"
-                                              },
-                                     "method":  "POST",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/developers"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "03 Get developer by id (200)",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/developers/1"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "04 Get unknown developer (404)",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/developers/9999"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "05 List developers (200)",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/developers"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "06 PUT developer (full update)",
-                     "request":  {
-                                     "body":  {
-                                                  "raw":  "{\"name\":\"Asha R\",\"email\":\"asha@example.com\",\"phoneNumber\":\"+919876543210\",\"bio\":\"Updated bio\",\"yearsOfExperience\":4,\"skillIds\":[1,2]}",
-                                                  "mode":  "raw"
-                                              },
-                                     "method":  "PUT",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/developers/1"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "07 PATCH developer (bio only; others unchanged)",
-                     "request":  {
-                                     "body":  {
-                                                  "raw":  "{\"bio\":\"Patched bio\"}",
-                                                  "mode":  "raw"
-                                              },
-                                     "method":  "PATCH",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/developers/1"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "08 Search developers matching skill",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/developers/search?skill=Java"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "09 Search developers non-matching skill (200 [])",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/developers/search?skill=Cobol"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "10 Create project (201)",
-                     "request":  {
-                                     "body":  {
-                                                  "raw":  "{\"projectTitle\":\"DevConnect\",\"description\":\"API project\",\"ownerId\":1,\"techStackIds\":[1,2]}",
-                                                  "mode":  "raw"
-                                              },
-                                     "method":  "POST",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "11 Create duplicate project (409)",
-                     "request":  {
-                                     "body":  {
-                                                  "raw":  "{\"projectTitle\":\"DevConnect\",\"description\":\"API project\",\"ownerId\":1}",
-                                                  "mode":  "raw"
-                                              },
-                                     "method":  "POST",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "12 Create project unknown owner (404)",
-                     "request":  {
-                                     "body":  {
-                                                  "raw":  "{\"projectTitle\":\"X\",\"description\":\"Y\",\"ownerId\":9999}",
-                                                  "mode":  "raw"
-                                              },
-                                     "method":  "POST",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "13 Get project by id (200)",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects/1"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "14 Get unknown project (404)",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects/9999"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "15 List projects (200)",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "16 PUT project (full update)",
-                     "request":  {
-                                     "body":  {
-                                                  "raw":  "{\"projectTitle\":\"DevConnect v2\",\"description\":\"Replaced\",\"techStackIds\":[1]}",
-                                                  "mode":  "raw"
-                                              },
-                                     "method":  "PUT",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects/1"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "17 PATCH project (description only)",
-                     "request":  {
-                                     "body":  {
-                                                  "raw":  "{\"description\":\"Patched description\"}",
-                                                  "mode":  "raw"
-                                              },
-                                     "method":  "PATCH",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects/1"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "18 Search projects matching skill",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects/search?skill=Java"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "19 Search projects non-matching skill (200 [])",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects/search?skill=Cobol"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "20 Projects by developer (200)",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects/developers/1"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 },
-                 {
-                     "name":  "21 Projects by unknown developer (404)",
-                     "request":  {
-                                     "method":  "GET",
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/v1/projects/developers/9999"
-                                             },
-                                     "header":  [
-                                                    {
-                                                        "key":  "Content-Type",
-                                                        "value":  "application/json"
-                                                    }
-                                                ]
-                                 }
-                 }
-             ]
+  "info": {
+    "name": "DevConnect Lab 01 - Group A",
+    "description": "Run top to bottom (Collection Runner / newman). Requires the seed skills from the README. IDs are captured from responses; emails/phones/titles are generated per run.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "skillId1",
+      "value": "1"
+    },
+    {
+      "key": "skillName1",
+      "value": "Java"
+    },
+    {
+      "key": "skillId2",
+      "value": "3"
+    },
+    {
+      "key": "skillName2",
+      "value": "React"
+    }
+  ],
+  "item": [
+    {
+      "name": "D01 Create developer A (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Asha Rao\",\"email\":\"{{emailA}}\",\"phoneNumber\":\"{{phoneA}}\",\"bio\":\"Backend dev\",\"yearsOfExperience\":3,\"githubUrl\":\"https://github.com/asha\",\"skillIds\":[{{skillId1}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const run = Date.now();",
+              "const digits = () => String(Math.floor(10000000 + Math.random() * 89999999));",
+              "pm.collectionVariables.set(\"emailA\", \"asha.\" + run + \"@example.com\");",
+              "pm.collectionVariables.set(\"phoneA\", \"+9198\" + digits());",
+              "pm.collectionVariables.set(\"emailB\", \"ravi.\" + run + \"@example.com\");",
+              "pm.collectionVariables.set(\"phoneB\", \"+9197\" + digits());",
+              "pm.collectionVariables.set(\"projectTitle\", \"DevConnect \" + run);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test(\"Server-assigned id, fields echoed, skill resolved\", () => {",
+              "  pm.expect(body.id).to.be.a(\"number\");",
+              "  pm.expect(body.email).to.eql(pm.collectionVariables.get(\"emailA\"));",
+              "  pm.expect(body.skills).to.include(pm.collectionVariables.get(\"skillName1\"));",
+              "  pm.expect(body.createdAt).to.be.a(\"string\");",
+              "  pm.expect(body).to.not.have.property(\"phoneNumber\");",
+              "});",
+              "pm.collectionVariables.set(\"devId\", body.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D02 Create duplicate developer (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Asha Rao\",\"email\":\"{{emailA}}\",\"phoneNumber\":\"{{phoneA}}\",\"bio\":\"Backend dev\",\"yearsOfExperience\":3}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(409);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"already exists\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D03 Get developer by id (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/{{devId}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Returns requested developer\", () => {",
+              "  pm.expect(body.id).to.eql(Number(pm.collectionVariables.get(\"devId\")));",
+              "  pm.expect(body.name).to.eql(\"Asha Rao\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D04 Get unknown developer (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/999999999"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(404);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"Developer not found\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D05 List developers (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"List contains developer A\", () => {",
+              "  pm.expect(body).to.be.an(\"array\");",
+              "  pm.expect(body.map(d => d.id)).to.include(Number(pm.collectionVariables.get(\"devId\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D06 Create developer B (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Ravi K\",\"email\":\"{{emailB}}\",\"phoneNumber\":\"{{phoneB}}\",\"bio\":\"Backend dev\",\"yearsOfExperience\":3}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set(\"devBId\", body.id);",
+              "pm.test(\"Created without skills\", () => pm.expect(body.skills).to.eql([]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D07 PUT developer B with A's email (409)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/{{devBId}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Ravi K\",\"email\":\"{{emailA}}\",\"phoneNumber\":\"{{phoneB}}\",\"bio\":\"Backend dev\",\"yearsOfExperience\":3}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(409);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"Email already in use\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08 PUT developer A - full update (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/{{devId}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Asha R\",\"email\":\"{{emailA}}\",\"phoneNumber\":\"{{phoneA}}\",\"bio\":\"Updated bio\",\"yearsOfExperience\":4,\"skillIds\":[{{skillId2}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Everything replaced; omitted optionals cleared\", () => {",
+              "  pm.expect(body.name).to.eql(\"Asha R\");",
+              "  pm.expect(body.bio).to.eql(\"Updated bio\");",
+              "  pm.expect(body.yearsOfExperience).to.eql(4);",
+              "  pm.expect(body.githubUrl).to.be.null;",
+              "  pm.expect(body.skills).to.eql([pm.collectionVariables.get(\"skillName2\")]);",
+              "});",
+              "pm.test(\"updatedAt is not before createdAt\", () => pm.expect(body.updatedAt >= body.createdAt).to.be.true);",
+              "pm.collectionVariables.set(\"lastUpdatedAt\", body.updatedAt);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D09 PATCH developer A - bio only (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/{{devId}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bio\":\"Patched bio\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Only bio changed\", () => {",
+              "  pm.expect(body.bio).to.eql(\"Patched bio\");",
+              "  pm.expect(body.name).to.eql(\"Asha R\");",
+              "  pm.expect(body.yearsOfExperience).to.eql(4);",
+              "  pm.expect(body.email).to.eql(pm.collectionVariables.get(\"emailA\"));",
+              "  pm.expect(body.skills).to.eql([pm.collectionVariables.get(\"skillName2\")]);",
+              "});",
+              "pm.test(\"Response updatedAt reflects the persisted value (advanced)\", () =>",
+              "  pm.expect(body.updatedAt > pm.collectionVariables.get(\"lastUpdatedAt\")).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D10 PATCH developer A - explicit nulls are ignored (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/{{devId}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":null,\"email\":null,\"bio\":null,\"yearsOfExperience\":null,\"skillIds\":null}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Nothing changed\", () => {",
+              "  pm.expect(body.name).to.eql(\"Asha R\");",
+              "  pm.expect(body.bio).to.eql(\"Patched bio\");",
+              "  pm.expect(body.yearsOfExperience).to.eql(4);",
+              "  pm.expect(body.skills).to.eql([pm.collectionVariables.get(\"skillName2\")]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D11 PATCH developer A - empty body {} (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/{{devId}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Nothing changed\", () => {",
+              "  pm.expect(body.name).to.eql(\"Asha R\");",
+              "  pm.expect(body.bio).to.eql(\"Patched bio\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D12 PATCH developer B with A's email (409)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/{{devBId}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{emailA}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(409);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"Email already in use\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D13 PATCH unknown developer (404)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/999999999"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bio\":\"x\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(404);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"Developer not found\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D14 Search developers - matching skill (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/search?skill={{skillName2}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Contains developer A exactly once\", () => {",
+              "  const ids = body.map(d => d.id);",
+              "  const id = Number(pm.collectionVariables.get(\"devId\"));",
+              "  pm.expect(ids).to.include(id);",
+              "  pm.expect(ids.filter(i => i === id).length).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D15 Search developers - non-matching skill (200 [])",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/developers/search?skill=NoSuchSkill"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Empty list\", () => pm.expect(body).to.eql([]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P01 Create project (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"projectTitle\":\"{{projectTitle}}\",\"description\":\"API project\",\"ownerId\":{{devId}},\"techStackIds\":[{{skillId1}},{{skillId2}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test(\"Owner summary, tech stack, member count\", () => {",
+              "  pm.expect(body.id).to.be.a(\"number\");",
+              "  pm.expect(body.owner.id).to.eql(Number(pm.collectionVariables.get(\"devId\")));",
+              "  pm.expect(body.techStack).to.have.members([pm.collectionVariables.get(\"skillName1\"), pm.collectionVariables.get(\"skillName2\")]);",
+              "  pm.expect(body.memberCount).to.eql(1);",
+              "});",
+              "pm.collectionVariables.set(\"projectId\", body.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P02 Create duplicate project, different case (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"projectTitle\":\"{{projectTitleUpper}}\",\"description\":\"dup\",\"ownerId\":{{devId}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"projectTitleUpper\", pm.collectionVariables.get(\"projectTitle\").toUpperCase());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(409);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"already has a project\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P03 Create project, unknown owner (404)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"projectTitle\":\"X\",\"description\":\"Y\",\"ownerId\":999999999}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(404);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"Developer not found\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P04 Create project, unknown skill (404)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"projectTitle\":\"Z {{projectTitle}}\",\"description\":\"Y\",\"ownerId\":{{devId}},\"techStackIds\":[999999999]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(404);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"Skill not found\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P05 Get project by id (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Returns requested project\", () => {",
+              "  pm.expect(body.id).to.eql(Number(pm.collectionVariables.get(\"projectId\")));",
+              "  pm.expect(body.projectTitle).to.eql(pm.collectionVariables.get(\"projectTitle\"));",
+              "  pm.expect(body).to.not.have.property(\"members\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P06 Get unknown project (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/999999999"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(404);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"Project not found\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P07 List projects (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"List contains the project\", () => {",
+              "  pm.expect(body.map(p => p.id)).to.include(Number(pm.collectionVariables.get(\"projectId\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P08 PUT project - full update (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"projectTitle\":\"{{projectTitle}} v2\",\"description\":\"Replaced\",\"techStackIds\":[{{skillId1}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Replaced; owner and createdAt preserved\", () => {",
+              "  pm.expect(body.projectTitle).to.eql(pm.collectionVariables.get(\"projectTitle\") + \" v2\");",
+              "  pm.expect(body.description).to.eql(\"Replaced\");",
+              "  pm.expect(body.techStack).to.eql([pm.collectionVariables.get(\"skillName1\")]);",
+              "  pm.expect(body.githubUrl).to.be.null;",
+              "  pm.expect(body.owner.id).to.eql(Number(pm.collectionVariables.get(\"devId\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P09 PATCH project - description only (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"description\":\"Patched description\",\"githubUrl\":null}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Only description changed; null ignored\", () => {",
+              "  pm.expect(body.description).to.eql(\"Patched description\");",
+              "  pm.expect(body.projectTitle).to.eql(pm.collectionVariables.get(\"projectTitle\") + \" v2\");",
+              "  pm.expect(body.techStack).to.eql([pm.collectionVariables.get(\"skillName1\")]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P10 PATCH unknown project (404)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/999999999"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"description\":\"x\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(404);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"Project not found\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P11 PUT unknown project (404)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/999999999"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"projectTitle\":\"t\",\"description\":\"d\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(404);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"Project not found\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P12 Search projects - matching skill (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/search?skill={{skillName1}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Contains the project exactly once\", () => {",
+              "  const ids = body.map(p => p.id);",
+              "  const id = Number(pm.collectionVariables.get(\"projectId\"));",
+              "  pm.expect(ids.filter(i => i === id).length).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P13 Search projects - non-matching skill (200 [])",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/search?skill=NoSuchSkill"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Empty list\", () => pm.expect(body).to.eql([]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P14 Projects by developer A (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/developers/{{devId}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Contains the project exactly once\", () => {",
+              "  const ids = body.map(p => p.id);",
+              "  pm.expect(ids.filter(i => i === Number(pm.collectionVariables.get(\"projectId\"))).length).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P15 Projects by developer B - none (200 [])",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/developers/{{devBId}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Empty list\", () => pm.expect(body).to.eql([]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "P16 Projects by unknown developer (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/developers/999999999"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error body has a readable message\", () => {",
+              "  const b = pm.response.json();",
+              "  pm.expect(b.status).to.eql(404);",
+              "  pm.expect(b.message).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(b.message).to.include(\"Developer not found\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
 }
