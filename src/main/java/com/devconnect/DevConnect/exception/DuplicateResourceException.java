@@ -1,16 +1,15 @@
 package com.devconnect.DevConnect.exception;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Thrown when a create/update would break a uniqueness rule (e.g. duplicate email).
- * Mapped to HTTP 409 Conflict without needing a global exception handler.
+ * Returned as HTTP 409 with the message in the error body, without a global exception handler.
  */
-@ResponseStatus(HttpStatus.CONFLICT)
-public class DuplicateResourceException extends RuntimeException {
+public class DuplicateResourceException extends ResponseStatusException {
 
     public DuplicateResourceException(String message) {
-        super(message);
+        super(HttpStatus.CONFLICT, message);
     }
 }
